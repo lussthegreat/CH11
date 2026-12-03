@@ -35,15 +35,33 @@ public class Hero {
 	}
 }
 	public void heal(int amount) {
+	if (!isDefeated()) {
 		if (Hp + amount > maxHp) {
 			Hp = maxHp;
 		} else {
 			Hp += amount;
 	}
+	}
 }
-	//public boolean attack(Hero attack) {
-		
-	//}
-	
-	
+	public boolean attack(Hero target) {
+		if (this == target) {
+			return false;
+		}
+		if (this.isDefeated()) {
+			return false;
+		} 
+		if (this.isDefeated()) { 
+			return false;
+		} else {
+			target.takeDamage(power);
+			return true;
+		}
+	}
+	public String toString() {
+		if (this.getHp() > 0) {
+			return this.getName() + " [HP " + this.getHp() + "/" + maxHp + "]";
+	} else {
+		return this.getName() + " [DEFEATED]";
+}
+}
 }
