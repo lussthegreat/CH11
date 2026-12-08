@@ -52,11 +52,11 @@ public class DiceLab {
 	int numRolls15 = 0;
 	for (int i = 0; i < 10000; i++) {
 		d20.roll();
-	if (d20.getValue() == 15) {
-		numRolls15++;
+		if (d20.getValue() >= 15) {
+			numRolls15++;
+		}
 	}
-	}
-	System.out.println("Number of rolls to get 15; " + numRolls15);
+	System.out.println("Number of rolls to get 15+: " + numRolls15);
 	int numRolls9 = 0;
 	for (int i = 0; i < 10000; i++) {
 		oned6.roll();
@@ -67,21 +67,13 @@ public class DiceLab {
 	}
 	System.out.println("Number of rolls to get 9+: " + numRolls9);
 	if (numRolls15 > numRolls9) {
-	System.out.println("2d6 rolling 9 or more is more likely");
+	System.out.println("d20 rolling 15 or more is more likely");
 	}
 	if (numRolls9 > numRolls15) {
-	System.out.println("d20 rolling a 15 is more likely");
+	System.out.println("2d6 rolling 9 or more is more likely");
 	}
 }
 }
 
-	
-	
-	
-	
-	
-	
-	
-	
 	
 	
